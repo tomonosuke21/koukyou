@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政治・経済 用語クイズ</title>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #0a0b0e;
+  --s1:       #111318;
+  --s2:       #181b22;
+  --s3:       #1f2330;
+  --border:   rgba(255,255,255,0.07);
+  --border2:  rgba(255,255,255,0.12);
+  --text:     #eceef5;
+  --muted:    #6b7080;
+  --muted2:   #9298aa;
+  --blue:     #4f8cff;
+  --blue-d:   rgba(79,140,255,0.12);
+  --blue-b:   rgba(79,140,255,0.25);
+  --teal:     #2dd4bf;
+  --teal-d:   rgba(45,212,191,0.1);
+  --teal-b:   rgba(45,212,191,0.3);
+  --rose:     #fb7185;
+  --rose-d:   rgba(251,113,133,0.1);
+  --rose-b:   rgba(251,113,133,0.3);
+  --gold:     #fbbf24;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* noise overlay */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none; z-index: 0;
+}
+
+/* glow */
+body::after {
+  content: '';
+  position: fixed;
+  top: -30vh; left: 50%;
+  transform: translateX(-50%);
+  width: 70vw; height: 60vh;
+  background: radial-gradient(ellipse, rgba(79,140,255,0.06) 0%, transparent 70%);
+  pointer-events: none; z-index: 0;
+}
+
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.25rem 5rem;
+}
+
+/* ── HEADER ── */
+header {
+  padding: 3rem 0 2rem;
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+.logo-mark {
+  width: 6px; height: 6px;
+  background: var(--blue);
+  border-radius: 50%;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px var(--blue);
+  position: relative;
+  top: -2px;
+}
+h1 {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+h1 .accent { color: var(--blue); }
+
+/* ── SCREENS ── */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ── SECTION TITLE ── */
+.sec-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* ── PILLS ── */
+.pill-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pill {
+  padding: 0.4rem 1rem;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--muted2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.pill:hover { border-color: var(--blue); color: var(--blue); }
+.pill.on {
+  background: var(--blue-d);
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ── DIVIDER ── */
+.divider { height: 1px; background: var(--border); margin: 1.75rem 0; }
+
+/* ── CHAPTER GRID ── */
+.ch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.45rem;
+  margin-bottom: 0.6rem;
+}
+.ch-btn {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted2);
+  line-height: 1.45;
+  transition: all 0.15s;
+}
+.ch-btn:hover { border-color: var(--border2); color: var(--text); }
+.ch-btn.on { background: var(--blue-d); border-color: var(--blue); color: var(--text); }
+.ch-btn .ch-sub {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.2rem;
+}
+.ch-btn.on .ch-sub { color: var(--blue); opacity: 0.8; }
+
+.sel-row { display: flex; gap: 0.9rem; margin-bottom: 1rem; }
+.link-btn {
+  font-size: 0.72rem;
+  color: var(--muted);
+  background: none; border: none; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  padding: 0;
+  transition: color 0.15s;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.link-btn:hover { color: var(--muted2); }
+
+/* ── START BUTTON ── */
+.btn-start {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--blue);
+  color: #fff;
+  border: none;
+  border-radius: 14px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-start:hover { background: #6aa3ff; transform: translateY(-2px); box-shadow: 0 12px 30px rgba(79,140,255,0.25); }
+.btn-start:active { transform: none; box-shadow: none; }
+.btn-start .arr { font-size: 1.1rem; opacity: 0.7; }
+
+/* ── QUIZ SCREEN ── */
+.quiz-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.9rem;
+}
+.q-num { font-size: 0.75rem; font-weight: 500; color: var(--muted); }
+.q-score-box {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.q-score-box span { color: var(--teal); font-weight: 600; }
+
+.prog-bar {
+  height: 2px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+.prog-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--blue) 0%, var(--teal) 100%);
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* type tag */
+.type-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.75rem;
+  border-radius: 100px;
+  margin-bottom: 0.5rem;
+}
+.type-tag.normal { background: var(--blue-d); color: var(--blue); border: 1px solid var(--blue-b); }
+.type-tag.reverse { background: var(--teal-d); color: var(--teal); border: 1px solid var(--teal-b); }
+.type-tag::before { content: ''; display: block; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+
+.section-tag {
+  font-size: 0.67rem;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 1.25rem;
+}
+
+/* question card */
+.q-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  margin-bottom: 1rem;
+}
+.q-card.is-rev { border-color: rgba(45,212,191,0.2); }
+
+.q-hint {
+  font-size: 0.68rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  margin-bottom: 0.9rem;
+}
+.q-body {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(1rem, 2.5vw, 1.15rem);
+  font-weight: 600;
+  line-height: 1.8;
+  color: var(--text);
+}
+.q-body.term-mode {
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 800;
+  color: var(--teal);
+  text-align: center;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0;
+}
+
+/* choices */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+@media (max-width: 440px) { .choices { grid-template-columns: 1fr; } }
+
+.choice {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--muted2);
+  text-align: left;
+  transition: all 0.15s;
+}
+.choice:hover:not(:disabled) { border-color: var(--border2); color: var(--text); background: var(--s2); }
+.choice .lbl {
+  font-size: 0.62rem;
+  font-weight: 700;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--muted);
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+  margin-top: 1px;
+}
+.choice:hover:not(:disabled) .lbl { color: var(--blue); }
+
+.choice.ok  { background: var(--teal-d); border-color: var(--teal); color: var(--teal); }
+.choice.ok .lbl  { color: var(--teal); }
+.choice.ng  { background: var(--rose-d); border-color: var(--rose); color: var(--rose); }
+.choice.ng .lbl  { color: var(--rose); }
+.choice.dim { opacity: 0.25; }
+.choice:disabled { cursor: default; }
+.choices.long .choice { font-size: 0.78rem; line-height: 1.55; }
+
+/* feedback */
+.fb {
+  border-radius: 10px;
+  padding: 0.8rem 1.1rem;
+  font-size: 0.83rem;
+  line-height: 1.55;
+  display: none;
+  animation: fadeIn 0.2s ease;
+}
+.fb.show { display: block; }
+.fb.ok { background: var(--teal-d); color: var(--teal); border: 1px solid var(--teal-b); }
+.fb.ng { background: var(--rose-d); color: #fda4b1; border: 1px solid var(--rose-b); }
+.fb strong { color: var(--text); }
+
+/* next btn */
+.btn-next {
+  display: none;
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 1rem;
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  color: var(--muted2);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.04em;
+}
+.btn-next.show { display: block; animation: fadeIn 0.2s ease; }
+.btn-next:hover { border-color: var(--blue); color: var(--blue); background: var(--blue-d); }
+
+/* ── RESULT ── */
+.result-wrap { padding: 1rem 0; }
+.result-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.5rem 0 2rem;
+  text-align: center;
+}
+.result-icon { font-size: 3rem; margin-bottom: 1rem; }
+.result-pct {
+  font-family: 'Shippori Mincho', serif;
+  font-size: clamp(4rem, 15vw, 6rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+}
+.result-pct sup { font-size: 0.35em; color: var(--muted); }
+.result-sub {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted2);
+  font-weight: 500;
+}
+.result-tag {
+  margin-top: 0.9rem;
+  display: inline-block;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+  border: 1px solid var(--border2);
+  padding: 0.3rem 1.1rem;
+  border-radius: 100px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 1.5rem 0;
+}
+.stat {
+  padding: 1.2rem 0.5rem;
+  text-align: center;
+  background: var(--s1);
+}
+.stat + .stat { border-left: 1px solid var(--border); }
+.stat-n { font-family: 'Shippori Mincho', serif; font-size: 2rem; font-weight: 800; }
+.stat-n.g { color: var(--teal); }
+.stat-n.r { color: var(--rose); }
+.stat-l { font-size: 0.65rem; color: var(--muted); margin-top: 0.2rem; letter-spacing: 0.06em; }
+
+.btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+.btn-p {
+  flex: 1; min-width: 120px;
+  padding: 0.85rem 1rem;
+  background: var(--blue);
+  color: #fff;
+  border: none; border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-p:hover { background: #6aa3ff; }
+.btn-s {
+  flex: 1; min-width: 120px;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  color: var(--muted2);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem; cursor: pointer;
+  transition: all 0.15s;
+}
+.btn-s:hover { border-color: var(--blue); color: var(--blue); }
+
+/* review */
+.review { margin-top: 2rem; }
+.review-hd {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--rose);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.75rem;
+}
+.rv-item {
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.4rem;
+  border-radius: 10px;
+  background: var(--s1);
+  border-left: 2px solid var(--rose-b);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.rv-type { font-size: 0.6rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 0.15rem; }
+.rv-q { color: var(--muted2); }
+.rv-a { color: var(--text); font-weight: 600; margin-top: 0.15rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="logo-mark"></div>
+  <h1>政治・経済 用語<span class="accent">クイズ</span></h1>
+</header>
+
+<!-- ── START ── -->
+<div class="screen active" id="sStart">
+
+  <div class="sec-label">問題数</div>
+  <div class="pill-row" id="modeRow">
+    <button class="pill on" data-mode="10">10問</button>
+    <button class="pill" data-mode="20">20問</button>
+    <button class="pill" data-mode="0">全問</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">出題形式</div>
+  <div class="pill-row" id="dirRow">
+    <button class="pill on" data-dir="normal">説明 → 用語</button>
+    <button class="pill" data-dir="reverse">用語 → 説明</button>
+    <button class="pill" data-dir="mix">ミックス</button>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sec-label">出題範囲</div>
+  <div class="sel-row">
+    <button class="link-btn" onclick="selAll()">すべて選択</button>
+    <button class="link-btn" onclick="selNone()">選択解除</button>
+  </div>
+  <div class="ch-grid" id="chGrid"></div>
+
+  <button class="btn-start" onclick="startQuiz()">
+    クイズスタート
+    <span class="arr">→</span>
+  </button>
+</div>
+
+<!-- ── QUIZ ── -->
+<div class="screen" id="sQuiz">
+  <div class="quiz-top">
+    <div class="q-num" id="qNum">1 / 10</div>
+    <div class="q-score-box">正解 <span id="qScore">0</span></div>
+  </div>
+  <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+
+  <div class="type-tag normal" id="typeTag">説明 → 用語</div>
+  <div class="section-tag" id="secTag"></div>
+
+  <div class="q-card" id="qCard">
+    <div class="q-hint" id="qHint">次の説明が示す用語は何か？</div>
+    <div class="q-body" id="qBody"></div>
+  </div>
+
+  <div class="choices" id="choiceGrid"></div>
+  <div class="fb" id="fb"></div>
+  <button class="btn-next" id="btnNext" onclick="nextQ()">次の問題へ</button>
+</div>
+
+<!-- ── RESULT ── -->
+<div class="screen" id="sResult">
+  <div class="result-wrap">
+    <div class="result-top">
+      <div class="result-icon" id="rIcon">🏆</div>
+      <div class="result-pct" id="rPct">—</div>
+      <div class="result-sub" id="rSub"></div>
+      <div class="result-tag" id="rTag">RESULT</div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" id="rTotal">—</div><div class="stat-l">総問題数</div></div>
+      <div class="stat"><div class="stat-n g" id="rOk">—</div><div class="stat-l">正解</div></div>
+      <div class="stat"><div class="stat-n r" id="rNg">—</div><div class="stat-l">不正解</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn-p" onclick="retry()">もう一度</button>
+      <button class="btn-s" onclick="goHome()">設定に戻る</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</div>
+
+</div><!-- /wrap -->
+
+<script>
+// ══════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════
+const CHAPTERS = [
+  { key:'ch33', label:'第３章 第３節', name:'現代の企業', items:[
+    ['国や地方公共団体が資金を出して運営する企業','公企業',['私企業','株式会社','持株会社']],
+    ['民間の個人や法人が資金を出して運営する企業','私企業',['公企業','合名会社','合資会社']],
+    ['株式の発行によって，広く社会から資金を集める会社','株式会社',['合名会社','合資会社','公企業']],
+    ['無限責任社員だけからなる会社','合名会社',['合資会社','株式会社','持株会社']],
+    ['無限責任社員と有限責任社員とからなる会社','合資会社',['合名会社','株式会社','私企業']],
+    ['株式などの自己資本に対して，社債や金融機関からの借り入れなど，返済義務がある負債','他人資本',['内部留保','減価償却費','キャピタルゲイン']],
+    ['企業会計上で，建物や機械などの生産設備の費用を一定期間の各期に割りふったもの','減価償却費',['内部留保','他人資本','キャピタルゲイン']],
+    ['企業の利潤のうち，将来のための蓄積','内部留保',['減価償却費','他人資本','キャピタルゲイン']],
+    ['資本の所有者ではない経営者が，会社の実権を握っていること','所有（資本）と経営の分離',['持株会社','コングロマリット（複合企業）','多国籍企業']],
+    ['株価など資産価値の値上がりによって得られる利益','キャピタルゲイン',['内部留保','他人資本','フィランソロピー']],
+    ['コスト削減のため，企業の業務の一部を外部委託すること','アウトソーシング',['持株会社','コングロマリット（複合企業）','メセナ']],
+    ['事業活動をコントロールするために，他の会社の株式を保有する会社','持株会社',['コングロマリット（複合企業）','多国籍企業','アウトソーシング']],
+    ['さまざまな業種の企業の合併・買収などにより，多くの部門に活動をひろげる企業','コングロマリット（複合企業）',['持株会社','多国籍企業','社的企業（ソーシャル・ビジネス）']],
+    ['一国内にとどまらず，複数の国にまたがって活動する企業','多国籍企業',['持株会社','コングロマリット（複合企業）','公企業']],
+    ['企業による，芸術・文化への支援活動','メセナ',['フィランソロピー','CSR','アウトソーシング']],
+    ['企業による，人々の生活向上のための社会的貢献活動','フィランソロピー',['メセナ','CSR','社的企業（ソーシャル・ビジネス）']],
+    ['法令遵守，環境保護，労働環境の改善など，企業の社会的責任','CSR',['メセナ','フィランソロピー','アウトソーシング']],
+    ['環境や福祉，教育などの社会的な課題の解決をその事業の目的とする企業','社的企業（ソーシャル・ビジネス）',['持株会社','CSR','多国籍企業']],
+  ]},
+  { key:'ch34', label:'第３章 第４節', name:'経済成長と景気変動', items:[
+    ['国内で1年間に新しく生み出された付加価値（所得）の総額','GDP（国内総生産）',['GNI（国民総所得）','NI（国民所得）','GNH（国民総幸福）']],
+    ['国内外を問わず，日本人や日本企業が新しく生み出した付加価値（所得）の合計','GNI（国民総所得）',['GDP（国内総生産）','NI（国民所得）','グリーンGDP']],
+    ['GNIから固定資本減耗分と間接税を引き，補助金を加えたもの','NI（国民所得）',['GDP（国内総生産）','GNI（国民総所得）','三面等価の原則']],
+    ['生産，分配，支出から見た国民所得の大きさが一致すること','三面等価の原則',['NI（国民所得）','フロー','ストック']],
+    ['ある一定期間における経済活動の量を示した指標','フロー',['ストック','国富','GDP（国内総生産）']],
+    ['ある時点における経済活動の量を示した指標','ストック',['フロー','国富','GDP（国内総生産）']],
+    ['一国全体のストックのうち，住宅などの固定資産，知的財産権などの無形固定資産，土地・地下資源など再生産できない資産，および対外純資産を加えたもの','国富',['フロー','ストック','GNI（国民総所得）']],
+    ['国内純生産から経済活動にともなう環境悪化分を差し引いて算出される指標','グリーンGDP',['GDP（国内総生産）','GNI（国民総所得）','NI（国民所得）']],
+    ['ブータンで提唱された，公正な社会経済発展，環境保全，文化保存，よい統治の4つの要素で構成された指標','GNH（国民総幸福）',['GDP（国内総生産）','NI（国民所得）','グリーンGDP']],
+    ['財・サービスの価格の平均的な水準','物価',['インフレーション','デフレーション','フロー']],
+    ['物価が持続的に上昇していくこと','インフレーション',['デフレーション','コスト・プッシュ・インフレ','ディマンド・プル・インフレ']],
+    ['物価が持続的に下落していくこと','デフレーション',['インフレーション','恐慌','物価']],
+    ['インフレーションのうち，原材料費や人件費の上昇によるもの','コスト・プッシュ・インフレ',['ディマンド・プル・インフレ','インフレーション','デフレーション']],
+    ['インフレーションのうち，需要超過によるもの','ディマンド・プル・インフレ',['コスト・プッシュ・インフレ','インフレーション','恐慌']],
+    ['景気の後退が急激に生じること','恐慌',['デフレーション','インフレーション','ジュグラーの波']],
+    ['企業の在庫投資の変化を原因とする約4年周期の景気変動パターン','キチンの波',['ジュグラーの波','クズネツの波','コンドラチェフの波']],
+    ['設備投資の変動を原因とする約10年周期の景気変動パターン','ジュグラーの波',['キチンの波','クズネツの波','コンドラチェフの波']],
+    ['技術革新などを原因とする約50年周期の景気変動パターン','コンドラチェフの波',['ジュグラーの波','キチンの波','クズネツの波']],
+    ['建築需要の変化によっておこる約20年周期の景気変動パターン','クズネツの波',['ジュグラーの波','キチンの波','コンドラチェフの波']],
+  ]},
+  { key:'ch35', label:'第３章 第５節', name:'金融機関の働き', items:[
+    ['通貨の2つの種類のうち，紙幣や硬貨など','現金通貨',['預金通貨','マネーストック','コール市場']],
+    ['通貨の2つの種類のうち，銀行預金など','預金通貨',['現金通貨','マネーストック','信用創造']],
+    ['ある時点の，国内（金融機関と中央政府を除く）の通貨量','マネーストック',['現金通貨','預金通貨','コール市場']],
+    ['企業が株式や社債により，証券市場から直接資金を調達すること','直接金融',['間接金融','コール市場','信用創造']],
+    ['預貯金などの形で金融機関が集めた資金を家計や企業に貸し出すこと','間接金融',['直接金融','コール市場','信用創造']],
+    ['金融機関がごく短期間の準備金の過不足を相互に融通しあう資金市場','コール市場',['間接金融','直接金融','信用創造']],
+    ['銀行が，貸付業務を繰り返すことで，当初の預金の何倍もの預金をつくり出すこと','信用創造',['コール市場','間接金融','マネーストック']],
+    ['一般の銀行とは別に，政府から独立して通貨や金融の調節をおこなう銀行','中央銀行',['コール市場','公開市場操作（オープン・マーケット・オペレーション）','ペイオフ']],
+    ['一国の通貨量が中央銀行の保有する金の量と結びつけられる制度','金本位制度',['管理通貨制度','ゼロ金利政策','量的緩和政策']],
+    ['金の保有量にかかわりなく政策的に通貨量を調整できる制度','管理通貨制度',['金本位制度','ゼロ金利政策','ポリシー・ミックス']],
+    ['日本銀行が民間の金融機関を相手に，有価証券を売買することで，金融市場の資金量を調節し，金利を調節する政策','公開市場操作（オープン・マーケット・オペレーション）',['ゼロ金利政策','量的緩和政策','ポリシー・ミックス']],
+    ['金融機関どうしが担保なしで短期資金を貸し借りする取引で，期間が翌日までの取引金利','無担保コールレート',['ゼロ金利政策','コール市場','量的緩和政策']],
+    ['短期金利である無担保コールレートをおおむね0%に誘導する政策','ゼロ金利政策',['量的緩和政策','公開市場操作（オープン・マーケット・オペレーション）','ポリシー・ミックス']],
+    ['金融政策の誘導目標を金利ではなく日銀当座預金残高におき，その残高が一定額以下にならないようにする政策','量的緩和政策',['ゼロ金利政策','ポリシー・ミックス','管理通貨制度']],
+    ['金融政策と財政政策を適切に組み合わせて経済を調整すること','ポリシー・ミックス',['量的緩和政策','ゼロ金利政策','バーゼル合意']],
+    ['バーゼル銀行監督委員会で，国際的に活動する銀行に対して，自己資本率8%以上の基準を求めた合意','バーゼル合意',['ポリシー・ミックス','メガバンク','ペイオフ']],
+    ['旧財閥系列の枠をこえた合併により発足した巨大銀行グループ','メガバンク',['バーゼル合意','ペイオフ','コール市場']],
+    ['金融機関が破たんした場合，1つの金融機関につき預金元本1000万円とその利子までが保護される預金の払い戻し制度','ペイオフ',['メガバンク','バーゼル合意','信用創造']],
+  ]},
+  { key:'ch36', label:'第３章 第６節', name:'政府の役割と財政・租税', items:[
+    ['政府のおこなう経済活動','財政',['累進課税制度','所得再分配','一般会計']],
+    ['所得の多い人ほどより高い税率が課される課税制度','累進課税制度',['財政','所得再分配','逆進性']],
+    ['累進課税制度や社会保障により，国民の所得格差を是正する財政の機能','所得再分配',['累進課税制度','財政','裁量的財政政策（フィスカルポリシー）']],
+    ['政府が経済を安定させるため，財政操作によって景気を調整すること','裁量的財政政策（フィスカルポリシー）',['自動安定化装置（ビルトイン・スタビライザー）','所得再分配','財政投融資計画']],
+    ['累進課税制度などのように，経済の状態に応じて自動的に景気が調整されるしくみ','自動安定化装置（ビルトイン・スタビライザー）',['裁量的財政政策（フィスカルポリシー）','財政投融資計画','一般会計']],
+    ['政府の一般行政にかかわる会計','一般会計',['特別会計','財政投融資計画','財政']],
+    ['道路整備・保険・年金など特定事業にかかわる会計','特別会計',['一般会計','財政投融資計画','直接税']],
+    ['「第二の予算」とも呼ばれ，郵便貯金や年金積立金など国が集めた資金を社会資本の整備などに融資する制度','財政投融資計画',['一般会計','特別会計','建設国債']],
+    ['所得税や法人税のように，税を負担する人と納める人が同一の税','直接税',['間接税','直間比率','逆進性']],
+    ['消費税のように，税を負担する人と納める人が異なる税','間接税',['直接税','直間比率','逆進性']],
+    ['税制における直接税と間接税の比率','直間比率',['直接税','間接税','逆進性']],
+    ['低所得者ほど負担が重くなるという，消費税がもつ性質','逆進性',['直接税','間接税','累進課税制度']],
+    ['公共事業などの費用をまかなう国債','建設国債',['赤字国債（特例国債）','基礎的財政収支（プライマリー・バランス）','財政投融資計画']],
+    ['経常的な経費をまかなうために，特例法によって発行される国債','赤字国債（特例国債）',['建設国債','基礎的財政収支（プライマリー・バランス）','財政投融資計画']],
+    ['国債などを除く税金などの正味の歳入と国債返済のための元利払いを除く歳出の収支','基礎的財政収支（プライマリー・バランス）',['建設国債','赤字国債（特例国債）','直間比率']],
+  ]},
+  { key:'ch45', label:'第４章 第５節', name:'労働問題と雇用', items:[
+    ['労働三法のうち，労働条件の最低基準を具体的に決め，労働者を保護することを定めた法律','労働基準法',['労働組合法','労働契約法','育児・介護休業法']],
+    ['労働三法のうち，労働協約をむすぶ権利を定めた法律','労働組合法',['労働基準法','労働契約法','不当労働行為']],
+    ['労働組合法で禁止されている，使用者による不当な取り扱いのこと','不当労働行為',['斡旋','調停','仲裁']],
+    ['労使の主張が対立して当事者だけでは解決できないとき，労働委員会がおこなう調整方法のひとつ（話し合い促進）','斡旋',['調停','仲裁','不当労働行為']],
+    ['労使の主張が対立して当事者だけでは解決できないとき，労働委員会がおこなう調整方法のひとつ（解決案の提示）','調停',['斡旋','仲裁','労働審判制度']],
+    ['労使の主張が対立して当事者だけでは解決できないとき，労働委員会がおこなう調整方法のひとつ（強制的解決）','仲裁',['斡旋','調停','不当労働行為']],
+    ['入社してから定年退職まで同じ企業で雇用される制度','終身雇用制',['派遣社員','契約社員','同一労働・同一賃金']],
+    ['派遣元企業と労働契約をむすび，他企業に派遣されてそこでの指揮命令のもとで働く社員','派遣社員',['契約社員','終身雇用制','サービス残業']],
+    ['給与額や雇用期間など個別の労働契約を企業などとむすび，特定の職種で専門的能力を生かしながら働く常勤の社員','契約社員',['派遣社員','終身雇用制','労働審判制度']],
+    ['会社と個々の労働者とのあいだで生じたトラブルを，裁判所が迅速かつ適切に解決することをめざした制度','労働審判制度',['労働契約法','育児休業法','育児・介護休業法']],
+    ['労働契約についての基本的なルールを明らかにし，紛争を未然に防止し，働く人々を保護し，労働関係が安定することを目的として制定された法律','労働契約法',['労働審判制度','育児休業法','育児・介護休業法']],
+    ['実際に残業労働していても，残業代が支払われず労働時間の統計にもあらわれない残業','サービス残業',['パワー・ハラスメント','ワーク・ライフ・バランス','同一労働・同一賃金']],
+    ['上役が権限や地位を利用して部下に嫌がらせをすること','パワー・ハラスメント',['マタニティ・ハラスメント','サービス残業','ワーク・ライフ・バランス']],
+    ['仕事と生活の適切な調和','ワーク・ライフ・バランス',['同一労働・同一賃金','パワー・ハラスメント','サービス残業']],
+    ['正規・非正規や性別にかかわらず，同一の仕事に対しては同一の賃金が支払われるという原則','同一労働・同一賃金',['ワーク・ライフ・バランス','終身雇用制','労働基準法']],
+    ['出産後の一定期間を，父母のどちらでも育児のために休職できることを定めた法律','育児休業法',['育児・介護休業法','労働契約法','マタニティ・ハラスメント']],
+    ['育児休業法を改正し，介護を必要とする家族を持つ労働者にも休業を認める内容などを追加した法律','育児・介護休業法',['育児休業法','労働契約法','労働基準法']],
+    ['妊娠や出産をした女性に対する職場での嫌がらせ','マタニティ・ハラスメント',['パワー・ハラスメント','ワーク・ライフ・バランス','サービス残業']],
+  ]},
+  { key:'ch46', label:'第４章 第６節', name:'社会保障', items:[
+    ['世界初の公的扶助制度ともいわれるイギリスの法律','（エリザベス）救貧法',['ベバリッジ報告','国民皆保険・国民皆年金','ビスマルク']],
+    ['労働者に対する初の社会保障制度を導入したドイツの宰相','ビスマルク',['（エリザベス）救貧法','ベバリッジ報告','ノーマライゼーション']],
+    ['イギリスの社会保障制度の基礎となった1942年の報告書','ベバリッジ報告',['（エリザベス）救貧法','ビスマルク','GNH（国民総幸福）']],
+    ['1958年の国民健康保険法改正と1959年の国民年金法制定により日本で実現したこと','国民皆保険・国民皆年金',['医療（健康）保険','年金保険','ベバリッジ報告']],
+    ['日本の社会保険の中核をなす5つのうち，医療に関わるもの','医療（健康）保険',['年金保険','雇用保険','労災保険']],
+    ['日本の社会保険の中核をなす5つのうち，老後の所得保障に関わるもの','年金保険',['医療（健康）保険','雇用保険','介護保険']],
+    ['日本の社会保険の中核をなす5つのうち，失業した場合に関わるもの','雇用保険',['労災保険','介護保険','医療（健康）保険']],
+    ['日本の社会保険の中核をなす5つのうち，業務上の事故に関わるもの','労災保険',['雇用保険','介護保険','年金保険']],
+    ['日本の社会保険の中核をなす5つのうち，高齢者の介護に関わるもの','介護保険',['労災保険','雇用保険','年金保険']],
+    ['日本の社会保障制度のうち，貧困で生活が困難な人に最低限の生活を保障するために，生活保護法にもとづいて，生活費，教育費，住居費などを援助するもの','公的扶助',['ノーマライゼーション','セーフティネット（安全網）','ワーキングプア']],
+    ['15〜49歳までの女性の年齢別出生率を合計したもの','合計特殊出生率',['デイサービス','ノーマライゼーション','ユニバーサル・デザイン']],
+    ['支援や介護を必要とする在宅高齢者に，日帰りの介護サービスをおこなうこと','デイサービス',['公的扶助','合計特殊出生率','賦課方式']],
+    ['年金給付費用を，現役世代のその年の保険料でまかなう制度','賦課方式',['積立方式','デイサービス','合計特殊出生率']],
+    ['被保険者みずからが年金受給費用を在職期間中に積み立てる制度','積立方式',['賦課方式','公的扶助','デイサービス']],
+    ['高齢者やハンディキャップをもった人たちが，健常者とともに社会に参加してともに生活できるようにすべきだとする考え方','ノーマライゼーション',['ユニバーサル・デザイン','セーフティネット（安全網）','ワーキングプア']],
+    ['健常者・障がい者を問わず，すべての人が使えるように設計されたデザイン','ユニバーサル・デザイン',['ノーマライゼーション','セーフティネット（安全網）','障害者雇用促進法']],
+    ['法定雇用率を定め，障がい者の雇用を促進するために制定された法律','障害者雇用促進法',['ユニバーサル・デザイン','ノーマライゼーション','育児・介護休業法']],
+    ['働いているにもかかわらず，日常生活の維持が困難な状況に置かれる低所得層','ワーキングプア',['セーフティネット（安全網）','デイサービス','公的扶助']],
+    ['貧困に陥っても，最低限の生活ができるように保障するしくみ','セーフティネット（安全網）',['ワーキングプア','ノーマライゼーション','公的扶助']],
+  ]},
+  { key:'ch51', label:'第５章 第１節', name:'国際社会における政治と法', items:[
+    ['主権国家からなる国際社会の原型をつくった条約','ウェストファリア条約',['不戦条約','国際連合憲章','国際慣習法']],
+    ['国家が国益を実現するために，国力を用いて関係国の行動を制御するといった政治のあり方','権力政治（パワー・ポリティクス）',['勢力均衡（バランス・オブ・パワー）政策','国際法','不戦条約']],
+    ['国家相互の関係を規律する法の名称','国際法',['国際慣習法','国際連合憲章','ウェストファリア条約']],
+    ['国際法の理論的基礎を築いたオランダの法学者','グロティウス',['国際法','国際慣習法','ウェストファリア条約']],
+    ['国際法のうち，国家間の慣行が法と認められたもの','国際慣習法',['国際法','不戦条約','ウェストファリア条約']],
+    ['1928年に結ばれた，国際紛争を解決する手段としての戦争を禁止した条約','不戦条約',['ウェストファリア条約','国際連合憲章','国際慣習法']],
+    ['武力による威嚇および武力の行使を明示的に禁止した憲章','国際連合憲章',['不戦条約','ウェストファリア条約','国際法']],
+    ['国家間の紛争に関して判決を下すほか，国際連合とその専門機関からの要請を受けて法律問題について勧告的意見を出す権限をもつ国際裁判所','国際司法裁判所（ICJ）',['国際刑事裁判所（ICC）','国際連合憲章','国際慣習法']],
+    ['集団殺害などを犯した者を捜査・訴追・処罰する常設の国際裁判所','国際刑事裁判所（ICC）',['国際司法裁判所（ICJ）','国際連合憲章','不戦条約']],
+    ['どの国も領有していない地域を，領有の意思をもって実効的に占有することによって自国の領域とすることができるとする法理論','無主地の先占',['国際慣習法','国際法','排他的経済水域']],
+    ['国連海洋法条約で定められた領海は基線から何海里以内か','12海里',['3海里','200海里','24海里']],
+    ['国連海洋法条約で定められた，沿岸国の天然資源開発のための主権的権利が認められる水域の名称','排他的経済水域',['無主地の先占','国際法','国際慣習法']],
+    ['排他的経済水域は，基線から何海里以内か','200海里',['12海里','50海里','100海里']],
+  ]},
+  { key:'ch52', label:'第５章 第２節', name:'国家安全保障と国際連合', items:[
+    ['共同防衛の約束を通じて結びついた国家集団','同盟',['勢力均衡（バランス・オブ・パワー）政策','集団安全保障','国際連合（国連）']],
+    ['利害を異にする特定の国あるいはそれが形成する同盟に対抗して，軍備の拡大を通じて国力の増強をはかったり，同盟の形成を通じて国力の結集をはかったりする政策','勢力均衡（バランス・オブ・パワー）政策',['同盟','集団安全保障','国際連盟']],
+    ['第一次世界大戦後，アメリカのウィルソン大統領が提唱した平和14か条にもとづいて創設された国際組織','国際連盟',['国際連合（国連）','集団安全保障','安全保障理事会（安保理）']],
+    ['国際連盟において試みられた，それぞれの加盟国が武力の不行使と，平和を乱す国家に対する制裁を約束する安全保障体制','集団安全保障',['同盟','勢力均衡（バランス・オブ・パワー）政策','多国籍軍']],
+    ['第二次世界大戦の連合国を中核として1945年に設立された新しい国際組織','国際連合（国連）',['国際連盟','安全保障理事会（安保理）','集団安全保障']],
+    ['国際平和・安全の維持に主要な責任を負い，平和に対する脅威を認定する権限と，強制措置について決定する権限をもつ国際連合の機関','安全保障理事会（安保理）',['国際連合（国連）','緊急特別総会','多国籍軍']],
+    ['安全保障理事会を構成する5つの常任理事国のうち，アメリカ，イギリス，中国を除く2つ（フランス）','フランス',['ロシア','日本','ドイツ']],
+    ['安全保障理事会を構成する5つの常任理事国のうち，アメリカ，イギリス，中国を除く2つ（ロシア）','ロシア',['フランス','日本','インド']],
+    ['すべての常任理事国がもつ，安全保障理事会の決議の成立を阻止する権限','拒否権',['大国一致の原則','集団安全保障','多国籍軍']],
+    ['すべての常任理事国が賛成しないと重要事項の決定がなされないという原則','大国一致の原則',['拒否権','集団安全保障','勢力均衡（バランス・オブ・パワー）政策']],
+    ['安全保障理事会が常任理事国の拒否権の行使のために機能しなくなった時に，総会が強制措置をとることについて勧告できることを定めた決議','「平和のための結集」決議',['緊急特別総会','多国籍軍','平和維持活動（PKO）']],
+    ['「平和のための結集」決議に関連し，勧告をおこなうために招集される総会名','緊急特別総会',['「平和のための結集」決議','多国籍軍','平和維持活動（PKO）']],
+    ['安全保障理事会の決議にもとづいて紛争地域に派遣される軍の名称','多国籍軍',['平和維持活動（PKO）','緊急特別総会','国際連合（国連）']],
+    ['国際連合の安全保障体制を補完する便宜的措置として生まれた，中立的で非強制的な紛争処理方式','平和維持活動（PKO）',['多国籍軍','集団安全保障','緊急特別総会']],
+    ['紛争，人権侵害，貧困，感染症，テロ，環境破壊など，人間の生存や尊厳を脅かす存在のない状態を確保する試みとして提唱された概念','人間の安全保障',['集団安全保障','平和維持活動（PKO）','「平和のための結集」決議']],
+  ]},
+  { key:'ch61', label:'第６章 第１節', name:'国際経済のしくみ', items:[
+    ['国際分業が当事国双方に利益をもたらすとして，自由貿易を主張したイギリスの経済学者','リカード',['リスト','比較生産費説','関税']],
+    ['リカードが提唱した，自由貿易を主張する理論の名称','比較生産費説',['リカード','リスト','垂直貿易']],
+    ['「幼稚産業保護論」を提唱したドイツの経済学者','リスト',['リカード','比較生産費説','関税']],
+    ['輸入制限の方法のひとつで，輸入品にかけられる税金のこと','関税',['リスト','水平貿易','垂直貿易']],
+    ['一方が一次産品を，また他方が製造業品を輸出入しあうような貿易類型','垂直貿易',['水平貿易','国際収支','経常収支']],
+    ['製造業品を双方向に輸出入するような貿易類型','水平貿易',['垂直貿易','経常収支','国際収支']],
+    ['輸出入や国際的な資金移動など，特定期間（おもに1年間）におこなわれた一国の国際的な経済取引を，貨幣額で表示したもの','国際収支',['経常収支','為替','外国為替相場（為替レート）']],
+    ['国際収支のうち，財・サービスなどの取引を示したもの','経常収支',['国際収支','為替','水平貿易']],
+    ['遠隔地間で債権と債務を決済するしくみ','為替',['外国為替相場（為替レート）','経常収支','国際収支']],
+    ['自国通貨と外国通貨との交換比率','外国為替相場（為替レート）',['為替','円高','経常収支']],
+    ['ドルに対する円の価値が上がっている状態','円高',['外国為替相場（為替レート）','為替','経常収支']],
+  ]},
+];
+
+// ══════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════
+let sel=[], qMode=10, qDir='normal';
+let qs=[], cur=0, score=0, answered=false, wrongs=[];
+let savedSel=[], savedMode=10, savedDir='normal';
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+(function(){
+  // chapter grid
+  const g = document.getElementById('chGrid');
+  CHAPTERS.forEach(ch => {
+    const b = document.createElement('button');
+    b.className = 'ch-btn';
+    b.dataset.key = ch.key;
+    b.innerHTML = `<span class="ch-sub">${ch.label}</span>${ch.name}`;
+    b.onclick = () => {
+      const i = sel.indexOf(ch.key);
+      if(i<0){ sel.push(ch.key); b.classList.add('on'); }
+      else   { sel.splice(i,1);  b.classList.remove('on'); }
+    };
+    g.appendChild(b);
+  });
+
+  // mode pills
+  document.getElementById('modeRow').addEventListener('click', e => {
+    const p = e.target.closest('[data-mode]');
+    if(!p) return;
+    qMode = +p.dataset.mode;
+    document.querySelectorAll('#modeRow .pill').forEach(x=>x.classList.remove('on'));
+    p.classList.add('on');
+  });
+
+  // dir pills
+  document.getElementById('dirRow').addEventListener('click', e => {
+    const p = e.target.closest('[data-dir]');
+    if(!p) return;
+    qDir = p.dataset.dir;
+    document.querySelectorAll('#dirRow .pill').forEach(x=>x.classList.remove('on'));
+    p.classList.add('on');
+  });
+})();
+
+function selAll(){
+  sel = CHAPTERS.map(c=>c.key);
+  document.querySelectorAll('.ch-btn').forEach(b=>b.classList.add('on'));
+}
+function selNone(){
+  sel=[];
+  document.querySelectorAll('.ch-btn').forEach(b=>b.classList.remove('on'));
+}
+
+// ══════════════════════════════════════════
+// BUILD
+// ══════════════════════════════════════════
+function shuffle(a){ const r=[...a]; for(let i=r.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[r[i],r[j]]=[r[j],r[i]];} return r; }
+
+function buildQs(){
+  const allTerms = CHAPTERS.flatMap(c=>c.items.map(it=>it[1]));
+  const allDescs = CHAPTERS.flatMap(c=>c.items.map(it=>it[0]));
+  let pool=[];
+
+  CHAPTERS.forEach(ch=>{
+    if(!sel.includes(ch.key)) return;
+    ch.items.forEach(([desc, term, wrongTerms])=>{
+      // 説明→用語
+      if(qDir==='normal'||qDir==='mix'){
+        let wp=[...wrongTerms];
+        while(wp.length<3){ const r=allTerms[Math.floor(Math.random()*allTerms.length)]; if(r!==term&&!wp.includes(r)) wp.push(r); }
+        pool.push({ type:'normal', q:desc, correct:term, choices:shuffle([term,...wp.slice(0,3)]),
+          ch:ch.name, lbl:ch.label, desc, term });
+      }
+      // 用語→説明
+      if(qDir==='reverse'||qDir==='mix'){
+        const cands=shuffle(allDescs.filter(d=>d!==desc));
+        pool.push({ type:'reverse', q:term, correct:desc, choices:shuffle([desc,...cands.slice(0,3)]),
+          ch:ch.name, lbl:ch.label, desc, term });
+      }
+    });
+  });
+
+  pool=shuffle(pool);
+  return qMode>0 ? pool.slice(0,qMode) : pool;
+}
+
+// ══════════════════════════════════════════
+// SCREENS
+// ══════════════════════════════════════════
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startQuiz(){
+  if(!sel.length){ alert('節を1つ以上選んでください。'); return; }
+  savedSel=[...sel]; savedMode=qMode; savedDir=qDir;
+  qs=buildQs();
+  if(!qs.length){ alert('問題が見つかりません。'); return; }
+  cur=0; score=0; answered=false; wrongs=[];
+  show('sQuiz'); render();
+}
+
+// ══════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════
+const LBLS=['A','B','C','D'];
+
+function render(){
+  const q=qs[cur], total=qs.length;
+  answered=false;
+
+  document.getElementById('qNum').textContent=`${cur+1} / ${total}`;
+  document.getElementById('qScore').textContent=score;
+  document.getElementById('progFill').style.width=`${cur/total*100}%`;
+  document.getElementById('secTag').textContent=`${q.lbl}　${q.ch}`;
+
+  const tag=document.getElementById('typeTag');
+  const card=document.getElementById('qCard');
+  const hint=document.getElementById('qHint');
+  const body=document.getElementById('qBody');
+
+  if(q.type==='reverse'){
+    tag.className='type-tag reverse'; tag.textContent='用語 → 説明';
+    card.classList.add('is-rev');
+    hint.textContent='次の用語にあてはまる説明はどれか？';
+    body.className='q-body term-mode';
+  } else {
+    tag.className='type-tag normal'; tag.textContent='説明 → 用語';
+    card.classList.remove('is-rev');
+    hint.textContent='次の説明が示す用語は何か？';
+    body.className='q-body';
+  }
+  body.textContent=q.q;
+
+  const fb=document.getElementById('fb');
+  fb.className='fb'; fb.innerHTML='';
+
+  const btn=document.getElementById('btnNext');
+  btn.className='btn-next';
+  btn.textContent=cur+1<total?'次の問題へ →':'結果を見る';
+
+  const grid=document.getElementById('choiceGrid');
+  grid.innerHTML='';
+  grid.className=q.type==='reverse'?'choices long':'choices';
+
+  q.choices.forEach((c,i)=>{
+    const b=document.createElement('button');
+    b.className='choice';
+    b.innerHTML=`<span class="lbl">${LBLS[i]}</span><span>${c}</span>`;
+    b.onclick=()=>pick(c,b,q);
+    grid.appendChild(b);
+  });
+}
+
+function pick(choice, btn, q){
+  if(answered) return;
+  answered=true;
+
+  document.querySelectorAll('.choice').forEach(b=>{
+    b.disabled=true;
+    const txt=b.querySelector('span:last-child').textContent;
+    if(txt===q.correct) b.classList.add('ok');
+    else if(b===btn)    b.classList.add('ng');
+    else                b.classList.add('dim');
+  });
+
+  const fb=document.getElementById('fb');
+  if(choice===q.correct){
+    score++;
+    document.getElementById('qScore').textContent=score;
+    fb.className='fb ok show';
+    fb.textContent='✓ 正解！';
+  } else {
+    wrongs.push(q);
+    fb.className='fb ng show';
+    fb.innerHTML = q.type==='normal'
+      ? `✗ 不正解 — 正解は <strong>${q.correct}</strong>`
+      : `✗ 不正解 — 正解の説明は緑のものです`;
+  }
+  document.getElementById('btnNext').classList.add('show');
+}
+
+function nextQ(){
+  cur++;
+  if(cur>=qs.length) showResult();
+  else { render(); window.scrollTo(0,0); }
+}
+
+// ══════════════════════════════════════════
+// RESULT
+// ══════════════════════════════════════════
+function showResult(){
+  show('sResult');
+  const total=qs.length, pct=Math.round(score/total*100);
+  let icon='📚',sub='引き続き頑張ろう！',tag='KEEP GOING';
+  if(pct>=90){icon='🏆';sub='ほぼ完璧！';tag='EXCELLENT';}
+  else if(pct>=70){icon='🎯';sub='よく出来ました！';tag='GOOD JOB';}
+  else if(pct>=50){icon='📖';sub='あと一息！';tag='KEEP GOING';}
+
+  document.getElementById('rIcon').textContent=icon;
+  document.getElementById('rPct').innerHTML=`${pct}<sup>%</sup>`;
+  document.getElementById('rSub').textContent=sub;
+  document.getElementById('rTag').textContent=tag;
+  document.getElementById('rTotal').textContent=total;
+  document.getElementById('rOk').textContent=score;
+  document.getElementById('rNg').textContent=total-score;
+
+  const rev=document.getElementById('review');
+  if(wrongs.length){
+    rev.innerHTML=`<div class="review-hd">復習リスト（${wrongs.length}問）</div>`;
+    wrongs.forEach(w=>{
+      rev.innerHTML+=`<div class="rv-item">
+        <div class="rv-type">${w.type==='reverse'?'用語 → 説明':'説明 → 用語'}</div>
+        <div class="rv-q">${w.type==='reverse'?w.term:w.desc}</div>
+        <div class="rv-a">→ ${w.type==='reverse'?w.desc:w.term}</div>
+      </div>`;
+    });
+  } else {
+    rev.innerHTML=`<div style="text-align:center;padding:2rem 0;color:var(--teal);font-size:0.9rem;">全問正解！おめでとうございます 🎉</div>`;
+  }
+}
+
+function retry(){
+  sel=[...savedSel]; qMode=savedMode; qDir=savedDir;
+  qs=buildQs();
+  cur=0; score=0; answered=false; wrongs=[];
+  show('sQuiz'); render();
+}
+function goHome(){
+  sel=[...savedSel];
+  document.querySelectorAll('.ch-btn').forEach(b=>{
+    b.classList.toggle('on', savedSel.includes(b.dataset.key));
+  });
+  show('sStart');
+}
+</script>
+</body>
+</html>
